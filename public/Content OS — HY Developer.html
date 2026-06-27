@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:3001/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <script type="module">import { injectIntoGlobalHook } from "/@react-refresh";
+injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;</script>
+
+    <script type="module" src="./Content OS — HY Developer_files/client"></script>
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content OS — HY Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./Content OS — HY Developer_files/css2" rel="stylesheet">
+    <link rel="stylesheet" href="./Content OS — HY Developer_files/tabler-icons.min.css">
+  <style type="text/css" data-vite-dev-id="C:/Users/ACS/Documents/content-os/frontend/src/index.css">*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bg: #ffffff;
+  --bg2: #f7f7f5;
+  --bg3: #efede9;
+  --text: #37352f;
+  --text2: #787774;
+  --text3: #acaba8;
+  --border: rgba(55,53,47,0.09);
+  --border2: rgba(55,53,47,0.16);
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* status colors */
+  --idea-bg:#F1EFE8; --idea-text:#444441; --idea-border:#B4B2A9;
+  --inprog-bg:#E6F1FB; --inprog-text:#0C447C; --inprog-border:#85B7EB;
+  --rtd-bg:#FAEEDA; --rtd-text:#633806; --rtd-border:#EF9F27;
+  --dip-bg:#FAEEDA; --dip-text:#854F0B; --dip-border:#FAC775;
+  --aip-bg:#FBEAF0; --aip-text:#72243E; --aip-border:#ED93B1;
+  --dd-bg:#EAF3DE; --dd-text:#27500A; --dd-border:#C0DD97;
+  --nde-bg:#FCEBEB; --nde-text:#791F1F; --nde-border:#F7C1C1;
+  --nce-bg:#FCEBEB; --nce-text:#A32D2D; --nce-border:#F09595;
+  --posted-bg:#EAF3DE; --posted-text:#3B6D11; --posted-border:#97C459;
+  --approved-bg:#E1F5EE; --approved-text:#085041; --approved-border:#5DCAA5;
+
+  --growth-bg:#EEEDFE; --growth-text:#3C3489; --growth-border:#AFA9EC;
+  --authority-bg:#FAECE7; --authority-text:#712B13; --authority-border:#F0997B;
+  --conv-bg:#E6F1FB; --conv-text:#185FA5; --conv-border:#85B7EB;
+  --personal-bg:#FBEAF0; --personal-text:#72243E; --personal-border:#ED93B1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1f1e;
+    --bg2: #2b2b29;
+    --bg3: #333331;
+    --text: #e6e5e1;
+    --text2: #9b9a97;
+    --text3: #5c5b58;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+  }
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* ── Form elements ── */
+input, select, textarea {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #6c6bdb;
+  box-shadow: 0 0 0 2px rgba(108,107,219,0.15);
+}
+input::placeholder, textarea::placeholder { color: var(--text3); }
+
+button {
+  font-family: var(--font);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* ── Layout ── */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px;
+  overflow-y: auto;
+}
+
+.main {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.topbar {
+  padding: 14px 24px 0;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.content-area {
+  flex: 1;
+  overflow: auto;
+  padding: 20px 24px;
+}
+
+/* ── Sidebar items ── */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.sidebar-logo-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.sidebar-logo-text { font-size: 14px; font-weight: 600; color: var(--text); }
+.sidebar-logo-sub { font-size: 11px; color: var(--text2); }
+
+.sidebar-section { font-size: 11px; font-weight: 500; color: var(--text3); letter-spacing: 0.05em; text-transform: uppercase; padding: 8px 8px 4px; }
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.sidebar-item:hover { background: var(--bg3); color: var(--text); }
+.sidebar-item.active { background: var(--bg3); color: var(--text); font-weight: 500; }
+.sidebar-item i { font-size: 16px; width: 18px; text-align: center; }
+
+/* ── Page title area ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+.page-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+.page-subtitle { font-size: 13px; color: var(--text2); margin-top: 1px; }
+
+/* ── Toolbar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 12px;
+  flex-wrap: wrap;
+}
+.toolbar-search {
+  flex: 1;
+  min-width: 160px;
+  max-width: 260px;
+  position: relative;
+}
+.toolbar-search i {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+  font-size: 15px;
+  pointer-events: none;
+}
+.toolbar-search input { padding-left: 30px; }
+
+.view-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  border: 1px solid transparent;
+  color: var(--text2);
+  background: transparent;
+  transition: all 0.12s;
+}
+.view-btn:hover { background: var(--bg2); color: var(--text); }
+.view-btn.active { background: var(--bg2); color: var(--text); border-color: var(--border2); font-weight: 500; }
+.view-btn i { font-size: 15px; }
+
+.filter-select {
+  width: auto;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-color: var(--border);
+  color: var(--text2);
+  background: transparent;
+  cursor: pointer;
+}
+.filter-select:focus { border-color: var(--border2); box-shadow: none; }
+
+/* ── Stats bar ── */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+}
+.stat-label { font-size: 11px; color: var(--text2); font-weight: 500; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+.stat-value { font-size: 24px; font-weight: 600; color: var(--text); }
+
+/* ── Kanban ── */
+.kanban-wrap { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 16px; align-items: flex-start; }
+.kanban-col { min-width: 228px; flex: 0 0 228px; }
+.kanban-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.kanban-col-title { display: flex; align-items: center; gap: 7px; }
+.kanban-col-count { font-size: 12px; color: var(--text3); font-weight: 500; }
+.kanban-add-col { background: none; border: none; color: var(--text3); font-size: 18px; padding: 0 4px; border-radius: 4px; line-height: 1; transition: background 0.1s, color 0.1s; }
+.kanban-add-col:hover { background: var(--bg2); color: var(--text); }
+
+.kanban-body {
+  background: var(--bg2);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  min-height: 60px;
+}
+
+.kanban-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: box-shadow 0.12s, border-color 0.12s;
+}
+.kanban-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-color: var(--border2); }
+.kanban-card-title { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.4; margin-bottom: 8px; }
+.kanban-card-date { font-size: 11px; color: var(--text3); margin-bottom: 8px; }
+.kanban-card-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.kanban-new-page {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text3);
+  font-size: 12px;
+  text-align: left;
+  padding: 6px 4px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.1s, color 0.1s;
+}
+.kanban-new-page:hover { background: var(--bg3); color: var(--text2); }
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Calendar ── */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.cal-day-name {
+  background: var(--bg2);
+  padding: 8px 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text2);
+  border-bottom: 1px solid var(--border);
+}
+.cal-cell {
+  min-height: 100px;
+  padding: 6px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  vertical-align: top;
+  transition: background 0.1s;
+}
+.cal-cell:nth-child(7n) { border-right: none; }
+.cal-cell.empty { background: var(--bg2); }
+.cal-cell:hover:not(.empty) { background: #fafaf8; }
+.cal-day-num {
+  font-size: 12px;
+  color: var(--text2);
+  text-align: right;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.cal-day-num.today {
+  background: #e24b4a;
+  color: #fff;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  float: right;
+}
+.cal-chip {
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 10px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  transition: opacity 0.1s;
+}
+.cal-chip:hover { opacity: 0.8; }
+.cal-more { font-size: 10px; color: var(--text3); padding-left: 2px; }
+
+/* ── List / Table ── */
+.list-table { width: 100%; border-collapse: collapse; }
+.list-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  padding: 8px 12px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.list-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text);
+  vertical-align: middle;
+}
+.list-table tr:last-child td { border-bottom: none; }
+.list-table tbody tr { cursor: pointer; transition: background 0.1s; }
+.list-table tbody tr:hover td { background: var(--bg2); }
+.list-table .title-cell { font-weight: 500; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── Modal ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px;
+  overflow-y: auto;
+}
+.modal-box {
+  background: var(--bg);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 680px;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+.modal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px 0;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--text2);
+  padding: 4px;
+  border-radius: var(--radius);
+  transition: background 0.1s;
+}
+.modal-close:hover { background: var(--bg2); color: var(--text); }
+.modal-title-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font);
+  color: var(--text);
+  background: transparent;
+  padding: 14px 24px 4px;
+  resize: none;
+  line-height: 1.3;
+}
+.modal-title-input::placeholder { color: var(--text3); }
+.modal-props {
+  padding: 8px 24px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-prop-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  min-height: 34px;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.modal-prop-row:last-child { border-bottom: none; }
+.modal-prop-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text2);
+}
+.modal-prop-label i { font-size: 15px; width: 16px; }
+.modal-prop-value { font-size: 13px; }
+.modal-prop-value input,
+.modal-prop-value select {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  font-size: 13px;
+  border-radius: 0;
+  color: var(--text);
+}
+.modal-prop-value input:focus,
+.modal-prop-value select:focus { box-shadow: none; border-bottom: 1px solid var(--border2); }
+.modal-prop-value .prop-select {
+  border: 1px solid;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.modal-notes-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 24px 6px;
+}
+.modal-notes {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+  background: transparent;
+  padding: 0 24px 20px;
+  min-height: 160px;
+}
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.12s;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--text); color: var(--bg); }
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--text2); border-color: var(--border2); }
+.btn-ghost:hover { background: var(--bg2); color: var(--text); }
+.btn-danger { background: #FCEBEB; color: #A32D2D; border-color: #F09595; }
+.btn-danger:hover { background: #F7C1C1; }
+
+/* ── Toast ── */
+.toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  min-width: 180px;
+  animation: toast-in 0.2s ease;
+}
+.toast-success { background: #EAF3DE; color: #3B6D11; border: 1px solid #97C459; }
+.toast-error   { background: #FCEBEB; color: #A32D2D; border: 1px solid #F09595; }
+.toast-loading { background: #FAEEDA; color: #633806; border: 1px solid #EF9F27; }
+@keyframes toast-in { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+
+/* ── Spinner ── */
+.spin { display:inline-block; width:14px; height:14px; border-radius:50%; border:2px solid currentColor; border-top-color:transparent; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Empty state ── */
+.empty-state { text-align:center; padding:48px 0; color: var(--text3); font-size: 13px; }
+.empty-state i { font-size: 32px; display:block; margin-bottom:8px; }
+
+/* ── Connection banner ── */
+.conn-banner {
+  background: #FCEBEB;
+  border: 1px solid #F09595;
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  margin-bottom: 16px;
+  color: #791F1F;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.conn-banner code {
+  background: #F7C1C1;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'Consolas', monospace;
+  font-size: 12px;
+}
+.conn-banner a { color: #A32D2D; font-weight: 500; cursor: pointer; text-decoration: underline; }
+
+/* ── DB status dot ── */
+.db-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+}
+</style></head>
+  <body>
+    <div id="root"><div class="app-shell"><nav class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-icon">HY</div><div><div class="sidebar-logo-text">Content OS</div><div class="sidebar-logo-sub">HY Developer</div></div></div><div class="sidebar-section">Views</div><button class="sidebar-item"><i class="ti ti-layout-kanban" aria-hidden="true"></i>Board</button><button class="sidebar-item"><i class="ti ti-calendar" aria-hidden="true"></i>Calendar</button><button class="sidebar-item"><i class="ti ti-table" aria-hidden="true"></i>Table</button><button class="sidebar-item active"><i class="ti ti-user" aria-hidden="true"></i>Profile</button><div class="sidebar-section" style="margin-top: 12px;">Filter by status</div><button class="sidebar-item active" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>All</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Idea</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>In Progress</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Ready to Design</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Design in Progress</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Animation in Progress</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Design Done</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Needs Design Edits</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Needs Content Edits</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Posted</button><button class="sidebar-item" style="font-size: 12px;"><i class="ti ti-circle-dot" aria-hidden="true"></i>Approved</button><div style="margin-top: auto; padding: 8px 8px 0px; border-top: 1px solid var(--border);"><div style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2);"><span class="db-dot" style="background: rgb(29, 158, 117);"></span>MySQL connected</div></div></nav><div class="main"><div class="topbar"><div class="page-header"><div><h1 class="page-title">🔗 LinkedIn Profile</h1><p class="page-subtitle">Profile setup and structure for your LinkedIn presence.</p></div><button class="btn btn-primary"><i class="ti ti-plus" aria-hidden="true"></i> Prompt</button><button class="btn btn-primary"><i class="ti ti-plus" aria-hidden="true"></i> New post</button></div><div class="toolbar"><button class="view-btn"><i class="ti ti-layout-kanban" aria-hidden="true"></i>Board</button><button class="view-btn"><i class="ti ti-calendar" aria-hidden="true"></i>Calendar</button><button class="view-btn"><i class="ti ti-table" aria-hidden="true"></i>Table</button><button class="view-btn active"><i class="ti ti-user" aria-hidden="true"></i>Profile</button><div class="toolbar-search"><i class="ti ti-search" aria-hidden="true"></i><input placeholder="Search posts…" value=""></div><select class="filter-select"><option value="All">All statuses</option><option>Idea</option><option>In Progress</option><option>Ready to Design</option><option>Design in Progress</option><option>Animation in Progress</option><option>Design Done</option><option>Needs Design Edits</option><option>Needs Content Edits</option><option>Posted</option><option>Approved</option></select><select class="filter-select"><option value="All">All funnels</option><option>Growth Content</option><option>Authority Content</option><option>Conversational</option><option>Personal Brand</option></select><select class="filter-select"><option value="All">All types</option><option>Images</option><option>Carousel</option><option>Text Post</option><option>Video</option></select><button class="btn btn-ghost" title="Refresh from MySQL" style="padding: 5px 10px;"><i class="ti ti-refresh" aria-hidden="true"></i></button></div></div><div class="content-area"><div style="display: grid; gap: 20px;"><div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;"><div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600;">Profile header</div><span style="font-size: 12px; color: var(--text2);">live</span></div><div style="display: grid; gap: 12px;"><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Full name</label><input value="HY Developer" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Headline</label><input value="Helping B2B teams publish better LinkedIn content without marketing fluff." style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div><div style="display: grid; gap: 12px; grid-template-columns: 1fr 1fr;"><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Current role</label><input value="Content Strategist" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Location</label><input value="Remote" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div></div><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Industry</label><input value="Marketing &amp; Advertising" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div></div></div><div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;"><div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600;">About section</div><span style="font-size: 12px; color: var(--text2);">live</span></div><textarea style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text); min-height: 120px; resize: vertical;">The Digital presence / development changed my client's business graph.
+
+It’s the growth lever behind every client success story. 
+
+I am proud to tell.I firmly believe it's one of the best things you can do for your growth.
+
+It’s how you build trust, business presence, and reputation in the industry to scale.
+
+What I call: The Digital Bold Presence.
+
+At HY Developer, we build a bold digital presence in your industry from the ground up.
+
+With a bold digital Presence, Ecosystems, Software as a Service, Mobile Applications, and along with its security and optimizations.
+
+You have the whole package to grow up with these platforms / frameworks like (WordPress, Laravel, Flutter, Dart, Python, and .NET).
+
+As we transform across all industries: E-commerce, Corporate Sites, CRM ERP Cross-platform Applications, Cloud Deployment that compounds over time.
+
+The results?
+
+· Client multiplied their business value &amp; their reputation in the industry within one month after building a digital bold presence.
+· Rebuilt site from scratch with a tightened bold CRM dashboard. Online presence accounts for 70%+ open source of revenue.
+· Thousands plus of visitors, Millions of impressions.Thinking this might be right for your business?
+
+Let’s hop on a message and figure it out together.
+
+If a digital bold presence isn’t the right fit or you’re looking to grow on other platforms,
+
+I’m happy to point you toward the right people who can help.</textarea></div><div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;"><div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600;">Featured / highlights</div><span style="font-size: 12px; color: var(--text2);">live</span></div><textarea style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text); min-height: 100px; resize: vertical;">Featured work, threads, or links that support your personal brand.</textarea></div><div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;"><div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600;">Experience</div><span style="font-size: 12px; color: var(--text2);">live</span></div><div style="display: grid; gap: 14px;"><div style="display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border2); border-radius: var(--radius);"><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Role</label><input value="Founder" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Company</label><input value="HY Developer" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Duration</label><input value="2024 – Present" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text);"></div><div style="display: grid; gap: 6px;"><label style="font-size: 12px; color: var(--text2);">Details</label><textarea style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text); min-height: 80px; resize: vertical;">Building content systems for B2B audiences and LinkedIn-first distribution.</textarea></div></div><button class="btn btn-primary" style="width: max-content;">Add experience</button></div></div><div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;"><div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600;">Skills &amp; endorsements</div><span style="font-size: 12px; color: var(--text2);">live</span></div><div style="display: grid; gap: 10px;"><div style="display: flex; flex-wrap: wrap; gap: 8px;"><div style="display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg2);"><input value="LinkedIn content" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; background: transparent; width: 120px; min-width: 80px;"><button class="btn btn-ghost" style="padding: 4px 8px;">×</button></div><div style="display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg2);"><input value="B2B storytelling" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; background: transparent; width: 120px; min-width: 80px;"><button class="btn btn-ghost" style="padding: 4px 8px;">×</button></div><div style="display: flex; gap: 8px; align-items: center; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border2); background: var(--bg2);"><input value="Content strategy" style="border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; background: transparent; width: 120px; min-width: 80px;"><button class="btn btn-ghost" style="padding: 4px 8px;">×</button></div></div><button class="btn btn-primary" style="width: max-content;">Add skill</button></div></div><div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 18px;"><div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;"><div style="font-size: 14px; font-weight: 600;">Services offered</div><span style="font-size: 12px; color: var(--text2);">live</span></div><div style="display: grid; gap: 12px;"><div style="display: grid; gap: 10px; padding: 12px; border: 1px solid var(--border2); border-radius: var(--radius);"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;"><input value="New service" style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text); font-weight: 600;"><button class="btn btn-ghost" style="padding: 4px 8px;">×</button></div><textarea style="border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px; width: 100%; background: var(--bg); color: var(--text); min-height: 80px; resize: vertical;">Describe the service offering here.</textarea><label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2);"><input type="checkbox">Active</label></div><button class="btn btn-primary" style="width: max-content;">Add service</button></div></div></div></div></div><div class="toast-stack"></div></div></div>
+    <script type="module" src="./Content OS — HY Developer_files/main.jsx"></script>
+  
+
+</body></html>
